@@ -16,5 +16,5 @@ with open(caminho_sql, encoding="utf-8") as arquivo:
     texto = arquivo.read()
 
 conexao = duckdb.connect(CAMINHO_BANCO, read_only=True)
-conexao.sql(texto).show()
+conexao.sql(texto).show(max_rows=200)
 conexao.close()
